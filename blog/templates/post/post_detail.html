@@ -1,0 +1,21 @@
+{% extends 'post/base.html' %}
+
+{% block content %}
+  <h1>{{ post.title }}</h1>
+  <p>{{ post.text }}</p>
+  <small>Published on {{ post.created_date }}</small>
+
+  <hr>
+  <h3>Comments</h3>
+  {% for comment in post.comments.all %}
+    <div>
+      <strong>{{ comment.author }}</strong>
+      <p>{{ comment.text }}</p>
+      <small>{{ comment.created_date }}</small>
+    </div>
+  {% empty %}
+    <p>No comments yet.</p>
+  {% endfor %}
+
+  <a href="{% url 'add_comment_to_post' pk=post.pk %}">Add a comment</a>
+{% endblock %}
