@@ -1,4 +1,6 @@
 from pathlib import Path
+import os
+import dj_database_url
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -6,8 +8,7 @@ SECRET_KEY = 'django-insecure-x!b1%jb9**68$ca=xj(7fae=^bu!8pw25wkf3t!^yb#l=&pz*!
 
 DEBUG = True
 
-ALLOWED_HOSTS = ['solarxenom.pythonanywhere.com',
-                 '127.0.0.1', 'localhost']
+ALLOWED_HOSTS = ['*']  # Allows Heroku and localhost access
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -21,7 +22,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
-    'whitenoise.middleware.WhiteNoiseMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',  # Enables static file serving on Heroku
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -49,11 +50,9 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'mysite.wsgi.application'
 
+# Heroku-compatible database config
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
+    'default': dj_database_url.config(conn_max_age=600, ssl_require=True)
 }
 
 AUTH_PASSWORD_VALIDATORS = [
@@ -68,15 +67,7 @@ TIME_ZONE = 'UTC'
 USE_I18N = True
 USE_TZ = True
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
-import os
-import dj_database_url
-
-ALLOWED_HOSTS = ['*']
-
-DATABASES['default'] = dj_database_url.config(conn_max_age=600, ssl_require=True)
-
-STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
-STATIC_URL = '/static/'
